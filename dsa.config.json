@@ -1,0 +1,59 @@
+{
+  "$schema": "https://raw.githubusercontent.com/snds/dsa/main/schema/config.json",
+  "profile": "./profiles/acme-suite.mjs",
+  "system": {
+    "name": "Core",
+    "packages": [
+      "@acme/ds-react",
+      "@acme/ds-vue",
+      "@acme/ds-angular",
+      "@acme/tokens"
+    ],
+    "tagPrefixes": [
+      "ds-"
+    ],
+    "repo": "acme/design-system",
+    "children": [
+      {
+        "name": "Commerce kit",
+        "packages": [
+          "@acme/commerce-kit"
+        ],
+        "tagPrefixes": [
+          "ck-"
+        ],
+        "owner": "team-commerce",
+        "repo": "acme/commerce-kit"
+      }
+    ]
+  },
+  "correctUse": {
+    "deprecated": {
+      "OldModal": "Modal"
+    }
+  },
+  "consumers": [
+    {
+      "name": "billing",
+      "path": "apps/billing"
+    },
+    {
+      "name": "checkout",
+      "path": "apps/checkout"
+    },
+    {
+      "name": "admin",
+      "path": "apps/admin"
+    },
+    {
+      "name": "reporting",
+      "path": "apps/reporting"
+    }
+  ],
+  "host": {
+    "adapter": "github",
+    "github": {
+      "repo": "snds/dsa-thread-test"
+    }
+  }
+}
