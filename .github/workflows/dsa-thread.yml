@@ -79,9 +79,11 @@ jobs:
         if: steps.limit.outputs.ok == 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
           MODE: ${{ steps.ask.outputs.mode }}
         run: |
           npm i -g @anthropic-ai/claude-code
+          if [ -n "$WORKSPACE_ID" ]; then export ANTHROPIC_CUSTOM_HEADERS="anthropic-workspace-id: $WORKSPACE_ID"; fi
           tools="Read,Grep,Glob"
           ask="Answer the latest comment in the thread below, in plain words, citing evidence. If you would change something, say so as a proposal for a person; never decide."
           if [ "$MODE" = fix ]; then
