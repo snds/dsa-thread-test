@@ -89,7 +89,7 @@ jobs:
             ask="Make the smallest change in this checkout that fixes what the thread asks, then say what you changed and how to verify it."
           fi
           { cat "$RUNNER_TEMP/brief.md"; echo; echo "## The GitHub thread"; cat "$RUNNER_TEMP/thread.txt"; echo; echo "$ask"; } > "$RUNNER_TEMP/prompt.md"
-          claude -p --allowedTools "$tools" < "$RUNNER_TEMP/prompt.md" > "$RUNNER_TEMP/answer.md"
+          claude -p --allowedTools "$tools" < "$RUNNER_TEMP/prompt.md" > "$RUNNER_TEMP/answer.md" || { echo "::error::The agent failed:"; cat "$RUNNER_TEMP/answer.md"; exit 1; }
       - name: Open a draft PR (/dsa draft-fix)
         id: pr
         if: steps.limit.outputs.ok == 'true' && steps.ask.outputs.mode == 'fix'
