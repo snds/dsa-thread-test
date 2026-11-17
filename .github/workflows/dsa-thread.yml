@@ -74,7 +74,7 @@ jobs:
           npm ci
           npx dsa run --no-history
           npx dsa brief "$ANCHOR" --out "$RUNNER_TEMP/brief.md"
-          gh issue view "$ISSUE" --repo "$REPO" --comments > "$RUNNER_TEMP/thread.txt"
+          { gh issue view "$ISSUE" --repo "$REPO"; echo; echo "--- comments ---"; gh issue view "$ISSUE" --repo "$REPO" --comments; } > "$RUNNER_TEMP/thread.txt"
       - name: The agent answers
         if: steps.limit.outputs.ok == 'true'
         env:
