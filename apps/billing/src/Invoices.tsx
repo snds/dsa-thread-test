@@ -9,10 +9,10 @@ export function Invoices({ r }: any) {
       <DataTable className="inv" style={{ height: 28 }} rows={r} />
       <DataTable rows={r} />
       <Select options={[]} />
-      <select><option>Paid</option></select>
-      <select><option>Due</option></select>
-      <select><option>USD</option></select>
-      <select><option>Net 30</option></select>
+      <Select options={['Paid']} />
+      <Select options={['Due']} />
+      <Select options={['USD']} />
+      <Select options={['Net 30']} />
       <OldModal open />
       <OldModal open={false} />
     </div>
