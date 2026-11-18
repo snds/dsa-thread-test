@@ -3,11 +3,11 @@
   "private": true,
   "type": "module",
   "devDependencies": {
-    "@snds/dsa": "file:vendor/snds-dsa-0.3.1.tgz",
-    "@snds/dsa-agent": "file:vendor/snds-dsa-agent-0.3.1.tgz",
-    "@snds/dsa-dashboard": "file:vendor/snds-dsa-dashboard-0.3.1.tgz",
-    "@snds/dsa-figma": "file:vendor/snds-dsa-figma-0.3.1.tgz",
-    "@snds/dsa-history": "file:vendor/snds-dsa-history-0.3.1.tgz",
-    "@snds/dsa-review": "file:vendor/snds-dsa-review-0.3.1.tgz"
+    "@snds/dsa": "file:vendor/snds-dsa-0.4.0.tgz",
+    "@snds/dsa-agent": "file:vendor/snds-dsa-agent-0.4.0.tgz",
+    "@snds/dsa-dashboard": "file:vendor/snds-dsa-dashboard-0.4.0.tgz",
+    "@snds/dsa-figma": "file:vendor/snds-dsa-figma-0.4.0.tgz",
+    "@snds/dsa-history": "file:vendor/snds-dsa-history-0.4.0.tgz",
+    "@snds/dsa-review": "file:vendor/snds-dsa-review-0.4.0.tgz"
   }
 }
